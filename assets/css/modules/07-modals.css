@@ -1,0 +1,179 @@
+/* =========================================================================
+   07-modals.css — Confirm modal, bulk modal, add/edit modals
+   ========================================================================= */
+
+/* Confirm modal — restrained */
+.app-confirm-fade {
+  --bs-backdrop-bg: rgba(15, 23, 42, 0.55);
+}
+.app-confirm-dialog {
+  max-width: 440px;
+  transform: translateY(-12px);
+  opacity: 0;
+  transition: transform .25s ease, opacity .25s ease;
+}
+.app-confirm-fade.show .app-confirm-dialog {
+  transform: translateY(0);
+  opacity: 1;
+}
+.app-confirm-card {
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: var(--paper);
+  box-shadow: 0 24px 60px rgba(15,23,42,0.20);
+}
+.app-confirm-header {
+  height: 4px;
+  background: var(--saffron);
+}
+.app-confirm-card .modal-body {
+  background: var(--paper);
+  padding: 28px !important;
+}
+.app-confirm-icon-wrapper {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.app-confirm-icon {
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--line-soft);
+}
+.app-confirm-icon.danger,
+.app-confirm-icon.warn { background: #FEE2E2; }
+.app-confirm-icon.success { background: #DCFCE7; }
+.app-confirm-icon.info    { background: #DBEAFE; }
+
+.app-confirm-title {
+  font-weight: 700;
+  color: var(--ink);
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
+  margin-bottom: 8px;
+}
+.app-confirm-message {
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.55;
+  margin-bottom: 0 !important;
+}
+.app-confirm-buttons { gap: 10px !important; margin-top: 18px; }
+.app-confirm-cancel {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink-soft);
+  font-weight: 600;
+  padding: 8px 22px !important;
+  border-radius: var(--r-md);
+}
+.app-confirm-cancel:hover {
+  background: var(--line-soft);
+  color: var(--ink);
+}
+.app-confirm-ok {
+  background: var(--navy);
+  border: 1px solid var(--navy-dark);
+  color: #FFFFFF;
+  font-weight: 600;
+  padding: 8px 22px !important;
+  border-radius: var(--r-md);
+}
+.app-confirm-ok:hover  { background: var(--navy-dark); color: #FFFFFF; }
+.app-confirm-ok.btn-danger  { background: var(--err); border-color: #B91C1C; }
+.app-confirm-ok.btn-danger:hover  { background: #B91C1C; }
+.app-confirm-ok.btn-success { background: var(--green); border-color: var(--green-dark); }
+.app-confirm-ok.btn-success:hover { background: var(--green-dark); }
+
+@media (max-width: 576px) {
+  .app-confirm-dialog { margin: 1rem; max-width: calc(100% - 2rem); }
+  .app-confirm-card .modal-body { padding: 20px !important; }
+  .app-confirm-buttons { flex-direction: column-reverse; gap: 8px !important; }
+  .app-confirm-cancel, .app-confirm-ok { width: 100%; }
+}
+
+/* Bulk / Add / Edit modals — government-formal */
+#bulkModal .modal-content,
+#bulk .modal-content,
+#addModal .modal-content,
+#editModal .modal-content,
+#addQuestionModal .modal-content {
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  box-shadow: 0 24px 60px rgba(15,23,42,0.20);
+}
+#bulkModal .modal-header,
+#bulk .modal-header,
+#addModal .modal-header,
+#editModal .modal-header,
+#addQuestionModal .modal-header {
+  background: var(--navy);
+  border-bottom: 3px solid var(--saffron);
+  padding: 16px 22px;
+  color: #FFFFFF;
+}
+#bulkModal .modal-title,
+#bulk .modal-title,
+#addModal .modal-title,
+#editModal .modal-title,
+#addQuestionModal .modal-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #FFFFFF;
+  margin: 0;
+}
+#bulkModal .btn-close,
+#bulk .btn-close,
+#addModal .btn-close,
+#editModal .btn-close,
+#addQuestionModal .btn-close {
+  filter: invert(1) brightness(2);
+  opacity: .9;
+}
+#bulkModal .modal-body,
+#bulk .modal-body,
+#addModal .modal-body,
+#editModal .modal-body,
+#addQuestionModal .modal-body {
+  background: var(--paper);
+  padding: 22px;
+}
+#bulkModal .modal-footer,
+#bulk .modal-footer,
+#addModal .modal-footer,
+#editModal .modal-footer,
+#addQuestionModal .modal-footer {
+  background: #F8FAFC;
+  border-top: 1px solid var(--line);
+  padding: 14px 22px;
+  gap: 10px;
+}
+
+/* Code/inline */
+#bulkModal code, #bulk code {
+  background: var(--line-soft);
+  border: 1px solid var(--line);
+  padding: 2px 6px;
+  border-radius: var(--r-sm);
+  font-size: 12.5px;
+  color: var(--navy);
+  font-family: var(--font-mono);
+}
+
+/* Modal header gradient (legacy other modals) */
+.modal-header {
+  background: var(--navy);
+  color: #FFFFFF;
+  border-bottom: 2px solid var(--saffron);
+}
+.modal .btn-close { filter: invert(1) brightness(2); }

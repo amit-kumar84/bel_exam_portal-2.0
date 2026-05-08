@@ -1,0 +1,132 @@
+/* =========================================================================
+   02-layout.css — Public masthead, gov bar, sub bar, footer (govt official)
+   ========================================================================= */
+
+/* Government identity bar — slim, dark, restrained */
+.gov-bar {
+  background: #0B1220;
+  color: #CBD5E1;
+  font-size: 11.5px;
+  padding: 6px 0;
+  letter-spacing: 0.02em;
+}
+.gov-bar .muted   { color: #94A3B8; }
+.gov-bar .lang-btn,
+.gov-bar a.lang-btn {
+  color: #FFFFFF;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid rgba(255,255,255,0.18);
+  padding: 2px 8px;
+  border-radius: var(--r-sm);
+  transition: background-color .2s ease;
+}
+.gov-bar a.lang-btn:hover {
+  background: rgba(255,255,255,0.10);
+  color: #FFFFFF;
+}
+.flag-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 10px;
+  border: 1px solid rgba(255,255,255,0.25);
+  background: linear-gradient(to bottom,
+    var(--saffron) 33.33%, #FFFFFF 33.33% 66.66%, var(--green) 66.66%);
+}
+
+/* Brand banner (BEL logo + masthead) */
+.brand-banner {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.brand-banner-inner {
+  min-height: 110px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 0;
+}
+.brand-banner-mark { display: flex; align-items: center; flex-shrink: 0; }
+.brand-banner-mark img {
+  width: 100%;
+  max-width: 280px;
+  height: 78px;
+  object-fit: contain;
+}
+.brand-banner-copy { flex: 1; text-align: center; min-width: 0; padding: 0 8px; }
+.brand-banner-title {
+  font-weight: 800;
+  font-size: clamp(1.35rem, 2.2vw, 2.1rem);
+  line-height: 1.1;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.brand-banner-subtitle {
+  font-weight: 600;
+  font-size: clamp(.86rem, 1vw, .98rem);
+  color: var(--ink-soft);
+  line-height: 1.25;
+  margin-top: 4px;
+}
+.brand-banner-meta {
+  margin-top: 6px;
+  font-size: 11px;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.brand-banner-badge { flex-shrink: 0; min-width: 160px; display: flex; justify-content: flex-end; }
+
+@media (max-width: 992px) {
+  .brand-banner-inner { flex-wrap: wrap; justify-content: center; text-align: center; gap: 10px 14px; min-height: auto; }
+  .brand-banner-mark { justify-content: center; width: 100%; }
+  .brand-banner-copy { width: 100%; padding: 0; }
+  .brand-banner-badge { justify-content: center; width: 100%; min-width: 0; }
+  .brand-banner-mark img { max-width: 220px; height: 64px; }
+}
+@media (max-width: 576px) {
+  .brand-banner-inner { padding: 10px 0; gap: 6px; }
+  .brand-banner-mark img { max-width: 180px; height: 54px; }
+  .brand-banner-title    { font-size: 1.10rem; }
+  .brand-banner-subtitle { font-size: .80rem; }
+  .brand-banner-meta     { display: none; }
+}
+
+/* Sub-bar (page intent, e.g. "Online Examination Portal") */
+.sub-bar {
+  background: var(--navy);
+  color: #E2E8F0;
+  font-size: 12.5px;
+  padding: 8px 0;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  border-bottom: 2px solid var(--saffron);
+}
+.sub-bar .muted { color: #94A3B8; }
+
+/* Public footer */
+.site-footer {
+  background: var(--navy);
+  color: #CBD5E1;
+  border-top: 3px solid var(--saffron);
+  font-size: 13px;
+  margin-top: 32px;
+}
+.site-footer .footer-logo {
+  width: 96px;
+  height: auto;
+  background: #FFFFFF;
+  padding: 4px;
+  margin: 4px 0 4px 4px;
+  border-radius: var(--r-sm);
+  object-fit: contain;
+  display: block;
+}
+
+/* Section utility */
+.bg-white { background: var(--paper) !important; }
+
+/* Public hero (light grid) — subtle, no animation */
+.public-hero {
+  border-bottom: 1px solid var(--line);
+}

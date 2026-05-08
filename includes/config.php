@@ -19,8 +19,8 @@
 define('DB_HOST', '127.0.0.1');
 define('DB_PORT', 3306);
 define('DB_NAME', 'bel_exam_portal');
-define('DB_USER', 'root');
-define('DB_PASS', '');   // XAMPP default is empty
+define('DB_USER', 'belapp');
+define('DB_PASS', 'belapp123');
 
 // ----- App -----
 define('APP_NAME', 'BEL Kotdwar — Examination Portal');

@@ -1,0 +1,138 @@
+/* =========================================================================
+   01-base.css — Root tokens, typography, body, tricolor strip
+   ========================================================================= */
+:root {
+  /* Primary — Navy (Government / Defence) */
+  --navy: #0E2A47;
+  --navy-dark: #081a2e;
+  --navy-light: #1B3D63;
+
+  /* Indian flag accents */
+  --saffron: #FF9933;
+  --saffron-dark: #E07A1C;
+  --green: #138808;
+  --green-dark: #0d5a06;
+
+  /* Brand secondary */
+  --bel-blue: #00A9E0;
+  --bel-blue-dark: #007EAA;
+
+  /* Neutrals */
+  --slatebg: #F4F6F9;
+  --paper: #FFFFFF;
+  --ink: #0F172A;
+  --ink-soft: #334155;
+  --muted: #64748B;
+  --line: #E2E8F0;
+  --line-soft: #F1F5F9;
+
+  /* Status */
+  --ok: #138808;
+  --warn: #F59E0B;
+  --err: #DC2626;
+  --info: #1D4ED8;
+
+  /* Effects */
+  --shadow-sm: 0 1px 2px rgba(15,23,42,0.04);
+  --shadow:    0 2px 6px rgba(15,23,42,0.06), 0 1px 2px rgba(15,23,42,0.04);
+  --shadow-md: 0 6px 16px rgba(15,23,42,0.08), 0 2px 4px rgba(15,23,42,0.04);
+  --shadow-lg: 0 12px 28px rgba(15,23,42,0.10);
+
+  /* Geometry */
+  --r-xs: 3px;
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 8px;
+
+  /* Type */
+  --font-sans: "Public Sans", "Inter", "Segoe UI", Tahoma, Arial, sans-serif;
+  --font-serif: "Source Serif Pro", "Tinos", Georgia, serif;
+  --font-mono: "JetBrains Mono", "Consolas", "Monaco", monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--slatebg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.admin-body { background: var(--slatebg); }
+.admin-body { margin: 0; padding: 0; }
+.public-body .container { max-width: 1480px; }
+
+a { color: var(--navy); text-decoration: none; }
+a:hover { color: var(--bel-blue-dark); text-decoration: underline; }
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-sans);
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+/* Indian flag tricolor strip — accent only, no animation */
+.tricolor {
+  display: flex;
+  height: 3px;
+  width: 100%;
+}
+.tricolor span:nth-child(1) { background: var(--saffron); flex: 1; }
+.tricolor span:nth-child(2) { background: #FFFFFF; flex: 1; border-top: 1px solid #EFEFEF; border-bottom: 1px solid #EFEFEF; }
+.tricolor span:nth-child(3) { background: var(--green); flex: 1; }
+
+/* Subtle text utilities */
+.text-secondary { color: var(--ink-soft) !important; }
+.text-muted     { color: var(--muted) !important; }
+.text-success   { color: var(--ok) !important; }
+.text-danger    { color: var(--err) !important; }
+.text-warning   { color: var(--warn) !important; }
+.text-info      { color: var(--info) !important; }
+
+/* Subtle grid background for hero blocks */
+.bg-grid {
+  background-color: #FAFBFC;
+  background-image:
+    linear-gradient(to right, rgba(15,23,42,0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15,23,42,0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Status pill (system online, etc.) */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #ECFDF5;
+  color: #065F46;
+  border: 1px solid #A7F3D0;
+}
+.status-pill .dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: #10B981;
+  border-radius: 50%;
+  margin-right: 6px;
+  box-shadow: 0 0 0 3px rgba(16,185,129,0.18);
+}
+.status-pill-compact { white-space: nowrap; }
+
+/* Common status colors */
+.status-active   { background: #DCFCE7; color: #065F46; }
+.status-upcoming { background: #FEF3C7; color: #92400E; }
+.status-closed   { background: #FEE2E2; color: #991B1B; }

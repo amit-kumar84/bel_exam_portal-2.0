@@ -1,0 +1,96 @@
+/* =========================================================================
+   09-student.css — Student top bar & dashboard
+   ========================================================================= */
+
+/* Student topbar — solid navy, govt formal, with saffron accent */
+.student-topbar {
+  background: var(--navy);
+  color: #FFFFFF;
+  border-bottom: 3px solid var(--saffron);
+  position: relative;
+  overflow: hidden;
+}
+.student-topbar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(0,169,224,0.12), transparent 40%),
+    radial-gradient(circle at 100% 100%, rgba(255,153,51,0.10), transparent 40%);
+  pointer-events: none;
+}
+.student-topbar-inner {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 0;
+  position: relative;
+  z-index: 1;
+}
+.student-topbar-brand { display: flex; align-items: center; flex-shrink: 0; text-decoration: none; }
+.student-topbar-brand img {
+  width: 170px;
+  height: 64px;
+  background: var(--paper);
+  padding: 4px;
+  border-radius: var(--r-sm);
+  object-fit: contain;
+}
+.student-topbar-copy { flex: 1; text-align: left; min-width: 0; }
+.student-topbar-title {
+  font-weight: 800;
+  font-size: clamp(1.05rem, 1.6vw, 1.4rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: #FFFFFF;
+}
+.student-topbar-subtitle {
+  font-size: clamp(.80rem, 1vw, .92rem);
+  color: rgba(255,255,255,0.85);
+  margin-top: 4px;
+}
+.student-topbar-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+@media (max-width: 992px) {
+  .student-topbar-inner { flex-wrap: wrap; justify-content: center; text-align: center; gap: 12px; }
+  .student-topbar-brand,
+  .student-topbar-copy,
+  .student-topbar-actions { width: 100%; justify-content: center; }
+  .student-topbar-brand img { width: 150px; height: 60px; }
+}
+@media (max-width: 576px) {
+  .student-topbar-inner { padding: 12px 0; }
+  .student-topbar-brand img { width: 130px; height: 54px; }
+  .student-topbar-actions .btn { padding: 7px 12px; font-size: 13px; }
+}
+
+/* Student dashboard heading */
+main.container h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  color: var(--ink);
+  margin-bottom: 8px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+main.container .text-secondary {
+  font-size: 14.5px;
+  color: var(--ink-soft) !important;
+}
+main.container .badge {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 5px 10px;
+  border-radius: var(--r-sm);
+}
+
+#exam-live-status {
+  color: var(--muted) !important;
+  font-size: 13.5px;
+}

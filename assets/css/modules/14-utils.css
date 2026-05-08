@@ -1,0 +1,51 @@
+/* =========================================================================
+   14-utils.css — Misc utilities & accessibility
+   ========================================================================= */
+
+/* Subtle ripple removed (replaced with focus ring) */
+.ripple { display: none; }
+
+/* Card index utility (kept) */
+.col-md-6 .exam-card,
+.col-lg-4 .exam-card { animation: card-entrance .35s ease both; }
+
+/* Focus visibility (accessibility) */
+*:focus-visible {
+  outline: 2px solid var(--bel-blue);
+  outline-offset: 2px;
+}
+
+/* Print friendliness */
+@media print {
+  .gov-bar, .sub-bar, .site-footer, .admin-sidebar, .admin-topbar,
+  .student-topbar, .export-top-right { display: none !important; }
+  body { background: #FFFFFF !important; }
+}
+
+/* Reduce motion (respect user setting) */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Hide scrollbars in admin sidebar but allow scroll if overflow */
+.admin-sidebar { scrollbar-width: thin; }
+
+/* Misc legacy aliases / safety overrides for older markup */
+.btn-animated { position: relative; overflow: hidden; }
+
+/* Remove leftover gradient / shimmer on specific exam-card usage */
+.exam-card.console-demo { padding: 0; overflow: hidden; }
+.exam-card.console-demo .demo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  background: var(--navy);
+  color: #FFFFFF;
+  border-bottom: 2px solid var(--saffron);
+  font-weight: 700;
+}

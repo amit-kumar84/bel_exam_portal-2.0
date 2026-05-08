@@ -1,0 +1,153 @@
+/* =========================================================================
+   06-tables.css — Data tables, results tables
+   ========================================================================= */
+.data-table,
+.table {
+  width: 100%;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  font-size: 13.5px;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.data-table thead th,
+.table thead th {
+  background: #F8FAFC;
+  color: var(--ink-soft);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 10px 12px;
+  text-align: left;
+  font-weight: 700;
+  border-bottom: 2px solid var(--line);
+}
+.data-table tbody td,
+.table tbody td {
+  padding: 10px 12px;
+  border-top: 1px solid var(--line-soft);
+  color: var(--ink);
+  vertical-align: middle;
+}
+.data-table tbody tr:hover,
+.table tbody tr:hover {
+  background: #F8FAFC;
+}
+
+/* Results table (exam-results-view) */
+.results-table {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+.results-table .table thead {
+  background: var(--navy);
+}
+.results-table .table thead th {
+  background: var(--navy);
+  color: #FFFFFF;
+  border-bottom: 2px solid var(--saffron);
+}
+
+/* Stat card (top of analytics) */
+.stat-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 18px 20px;
+  text-align: center;
+  border-left: 3px solid var(--bel-blue);
+  transition: box-shadow .18s ease, transform .18s ease;
+}
+.stat-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+.stat-value {
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: -0.02em;
+}
+.stat-label {
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: 6px;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+/* Page header (results, list pages) */
+.page-header {
+  background: var(--navy);
+  padding: 22px 28px;
+  border-bottom: 3px solid var(--saffron);
+  margin-bottom: 24px;
+  border-radius: var(--r-md);
+}
+.page-header .header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.page-header .header-left h2 {
+  margin: 0;
+  color: #FFFFFF;
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.page-header .header-left p {
+  margin: 6px 0 0;
+  color: rgba(255,255,255,0.78);
+  font-size: 13.5px;
+}
+
+/* Floating export button (results pages) */
+.export-top-right {
+  position: fixed;
+  top: 22px;
+  right: 22px;
+  z-index: 1200;
+}
+.export-btn-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: var(--green);
+  color: #FFFFFF;
+  border: 1px solid var(--green-dark);
+  border-radius: var(--r-md);
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background .18s ease, box-shadow .18s ease;
+  box-shadow: var(--shadow);
+}
+.export-btn-main:hover {
+  background: var(--green-dark);
+  color: #FFFFFF;
+  box-shadow: var(--shadow-md);
+}
+.export-btn-pulse  { display: none; } /* removed pulse for govt-formal tone */
+.export-btn-content { display: inline-flex; align-items: center; gap: 8px; }
+
+@media (max-width: 768px) {
+  .export-top-right { top: 16px; right: 16px; }
+  .export-btn-main  { padding: 8px 14px; font-size: 13px; }
+}
+@media (max-width: 576px) {
+  .export-top-right { position: static; margin: 12px 0; display: flex; justify-content: flex-end; }
+  .export-btn-main span:not(.export-btn-content) { display: none; }
+}

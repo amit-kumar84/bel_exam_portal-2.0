@@ -1,0 +1,154 @@
+/* =========================================================================
+   12-login.css — Auth split layout (admin & student login)
+   ========================================================================= */
+
+.auth-page {
+  background: var(--slatebg);
+  min-height: 100vh;
+}
+.login-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+}
+@media (max-width: 768px) {
+  .login-split { grid-template-columns: 1fr; }
+}
+
+/* Left informational panel — solid navy, govt formal */
+.login-split .left {
+  position: relative;
+  overflow: hidden;
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 48px 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-right: 4px solid var(--saffron);
+}
+.login-split .left::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(0,169,224,0.18), transparent 40%),
+    radial-gradient(circle at 100% 100%, rgba(255,153,51,0.10), transparent 40%);
+  pointer-events: none;
+}
+.login-split .left > * {
+  position: relative;
+  z-index: 1;
+}
+.login-split .left h2 {
+  color: #FFFFFF;
+  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  margin: 0 0 10px;
+}
+.login-split .left p {
+  color: rgba(255,255,255,0.85);
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+.login-split .left .tricolor {
+  width: 160px;
+  height: 4px;
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 18px;
+}
+.login-split .left .brand-blurb {
+  margin-top: 16px;
+  font-size: 13.5px;
+  color: rgba(255,255,255,0.78);
+}
+
+/* Decorative shapes — static, very subtle */
+.login-split .left .floating-shapes {
+  position: absolute;
+  right: -30px;
+  top: 22%;
+  display: flex;
+  gap: 12px;
+  transform: rotate(-12deg);
+  opacity: 0.50;
+}
+.login-split .left .floating-shapes .shape {
+  width: 78px;
+  height: 78px;
+  border-radius: var(--r-md);
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.login-split .left .floating-shapes .shape.alt  { background: rgba(255,153,51,0.10); }
+.login-split .left .floating-shapes .shape.small { width: 48px; height: 48px; }
+
+/* Right form panel — clean white card on neutral background, no animated rainbow */
+.login-split .right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  background: var(--slatebg);
+  position: relative;
+}
+.login-split .right::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(15,23,42,0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15,23,42,0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+  pointer-events: none;
+}
+.login-split .right form {
+  position: relative;
+  z-index: 1;
+  background: var(--paper);
+  padding: 36px;
+  max-width: 460px;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--saffron);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-lg);
+}
+.login-split .right .form-label-xs {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.login-split .right .form-control {
+  border-radius: var(--r-md);
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 14px;
+}
+.login-split .right .form-control:focus {
+  border-color: var(--bel-blue);
+  box-shadow: 0 0 0 3px rgba(0,169,224,0.16);
+}
+.login-split .right .btn-navy {
+  width: 100%;
+  background: var(--navy);
+  color: #FFFFFF;
+  border: 1px solid var(--navy-dark);
+  border-bottom: 3px solid var(--saffron);
+  padding: 11px 22px;
+  font-weight: 700;
+  font-size: 14.5px;
+  border-radius: var(--r-md);
+}
+.login-split .right .btn-navy:hover { background: var(--navy-dark); }
+
+@media (max-width: 992px) {
+  .login-split .left { padding: 32px; }
+  .login-split .right form { padding: 24px; max-width: 420px; }
+}

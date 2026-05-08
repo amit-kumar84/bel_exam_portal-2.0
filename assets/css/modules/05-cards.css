@@ -1,0 +1,211 @@
+/* =========================================================================
+   05-cards.css — Generic cards, exam cards, attempt history cards
+   ========================================================================= */
+
+/* Generic card surface */
+.exam-card,
+.panel,
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  transition: box-shadow .18s ease, transform .18s ease, border-color .18s ease;
+  position: relative;
+  overflow: hidden;
+}
+.exam-card:hover,
+.panel:hover {
+  box-shadow: var(--shadow-md);
+  border-color: #CBD5E1;
+}
+
+/* Subtle entry */
+@keyframes card-entrance {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.exam-card.will-enter,
+.panel.will-enter { animation: card-entrance .35s ease both; }
+
+/* Heading inside card */
+.exam-card h5,
+.panel h6 {
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.panel h6 {
+  font-size: 15px;
+  margin: 0 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.panel h6 i { color: var(--bel-blue); }
+
+/* Pill (status) inside card */
+.exam-card .pill,
+.exam-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+}
+.exam-badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+}
+.exam-badge.active,
+.pill.status-active {
+  background: #DCFCE7;
+  color: var(--green-dark);
+  border-color: #86EFAC;
+}
+.exam-badge.upcoming,
+.pill.status-upcoming {
+  background: #FEF3C7;
+  color: #92400E;
+  border-color: #FDE68A;
+}
+.exam-badge.closed,
+.pill.status-closed {
+  background: #FEE2E2;
+  color: #991B1B;
+  border-color: #FECACA;
+}
+
+/* Exam meta line */
+.exam-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-top: 8px;
+  color: var(--ink-soft);
+  font-size: 13.5px;
+}
+.exam-meta i { color: var(--bel-blue); margin-right: 4px; }
+.exam-meta .muted { color: var(--muted); font-size: 12.5px; }
+.exam-actions { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* Exams grid */
+.exams-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+/* Empty state */
+.exam-empty .exam-card {
+  border: 1px dashed #CBD5E1;
+  background: #FAFBFC;
+}
+.exam-empty .exam-card i {
+  color: #CBD5E1;
+  font-size: 2.2rem;
+  margin-bottom: 12px;
+}
+
+/* Attempt history (student results) */
+.attempt-history-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+}
+.attempt-history-list { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 10px; }
+.attempt-item {
+  min-width: 220px;
+  max-width: 320px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--bel-blue);
+  border-radius: var(--r-md);
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.attempt-item:hover {
+  border-color: #CBD5E1;
+  border-left-color: var(--saffron);
+  box-shadow: var(--shadow);
+  transform: translateY(-1px);
+}
+.attempt-item.active {
+  background: var(--navy);
+  color: #FFFFFF;
+  border-color: var(--navy-dark);
+  border-left-color: var(--saffron);
+}
+.attempt-item .attempt-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--r-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--line-soft);
+  color: var(--navy);
+  font-size: 16px;
+}
+.attempt-item.active .attempt-icon {
+  background: rgba(255,255,255,0.12);
+  color: #FFFFFF;
+}
+.attempt-actions .btn { padding: 5px 12px; font-weight: 600; font-size: 13px; }
+
+/* Score badge */
+.score-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  background: var(--line-soft);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-radius: var(--r-md);
+  font-weight: 700;
+  font-size: 12.5px;
+}
+.attempt-item.active .score-badge {
+  background: rgba(255,255,255,0.12);
+  color: #FFFFFF;
+  border-color: rgba(255,255,255,0.20);
+}
+
+/* MCQ option list inside cards (results review) */
+.exam-card ul.small {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+.exam-card ul.small li {
+  padding: 8px 12px;
+  margin: 4px 0;
+  border-radius: var(--r-sm);
+  line-height: 1.45;
+  color: var(--ink-soft);
+  background: var(--line-soft);
+}
+.exam-card ul.small li.text-success {
+  color: var(--green-dark) !important;
+  font-weight: 700 !important;
+  background: #F0FDF4 !important;
+  border-left: 3px solid var(--green);
+}
+.exam-card ul.small li.text-success::before {
+  content: '\2713  ';
+  font-weight: bold;
+}

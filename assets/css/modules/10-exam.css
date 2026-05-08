@@ -1,0 +1,179 @@
+/* =========================================================================
+   10-exam.css — Take-exam interface, palette, timer
+   ========================================================================= */
+
+/* Exam shell */
+.exam-wrap {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--slatebg);
+}
+.exam-header {
+  background: var(--navy);
+  color: #FFFFFF;
+  border-bottom: 2px solid var(--saffron);
+  padding: 10px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.exam-body {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+.exam-question {
+  flex: 1;
+  padding: 22px;
+  overflow-y: auto;
+  background: var(--paper);
+  border-right: 1px solid var(--line);
+}
+.exam-side {
+  width: 320px;
+  background: #F8FAFC;
+  padding: 16px;
+  overflow-y: auto;
+  border-left: 1px solid var(--line);
+}
+.exam-footer {
+  padding: 10px 22px;
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Exam timer */
+.exam-timer {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
+  padding: 6px 14px;
+  background: #0F172A;
+  color: #FFFFFF;
+  border-radius: var(--r-sm);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.exam-timer.low {
+  background: var(--err);
+  color: #FFFFFF;
+  animation: timer-pulse 1s ease-in-out infinite;
+}
+@keyframes timer-pulse { 50% { opacity: 0.85; } }
+
+/* Warning bar */
+.warning-bar {
+  background: var(--err);
+  color: #FFFFFF;
+  padding: 8px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 13.5px;
+  letter-spacing: 0.02em;
+}
+
+/* Question palette */
+.palette-btn {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  margin: 4px;
+  transition: background .15s ease, color .15s ease, border-color .15s ease, transform .15s ease;
+  user-select: none;
+}
+.palette-btn:hover {
+  border-color: var(--navy);
+  transform: translateY(-1px);
+}
+.palette-btn.answered {
+  background: var(--green);
+  color: #FFFFFF;
+  border-color: var(--green-dark);
+}
+.palette-btn.not-answered {
+  background: var(--err);
+  color: #FFFFFF;
+  border-color: #B91C1C;
+}
+.palette-btn.marked {
+  background: #1D4ED8;
+  color: #FFFFFF;
+  border-color: #1E40AF;
+}
+.palette-btn.ans-marked {
+  background: var(--bel-blue);
+  color: #FFFFFF;
+  border-color: var(--bel-blue-dark);
+}
+.palette-btn.current,
+.palette-btn.selected {
+  outline: 2px solid var(--saffron);
+  outline-offset: 1px;
+}
+
+/* Legend chip dots */
+.exam-card .legend {
+  background: var(--paper);
+  padding: 10px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  font-size: 12.5px;
+}
+.exam-card .legend .swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-soft);
+}
+.exam-card .legend .swatch .dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+/* Demo console card on landing */
+.exam-card.console-demo .exam-timer {
+  background: var(--navy);
+  color: #FFFFFF;
+}
+.exam-card.console-demo .exam-timer.low {
+  background: var(--err);
+  animation: none;
+}
+
+/* Admit card print */
+.admit-card {
+  background: var(--paper);
+  border: 2px solid var(--navy);
+  max-width: 860px;
+  margin: 0 auto;
+}
+@media print {
+  body * { visibility: hidden; }
+  .admit-card, .admit-card * { visibility: visible; }
+  .admit-card {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    border: 2px solid var(--navy);
+  }
+  .no-print { display: none !important; }
+  @page { size: A4; margin: 10mm; }
+}
